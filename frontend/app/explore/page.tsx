@@ -27,7 +27,7 @@ export default function ExplorePage() {
 
     const fetchDatasets = () => {
         setLoading(true);
-        fetch("http://localhost:4000/api/datasets")
+        fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/datasets`)
             .then((res) => res.json())
             .then((data) => {
                 setDatasets(data);
@@ -64,7 +64,7 @@ export default function ExplorePage() {
     const handleDelete = async (id: string) => {
         setDeletingId(id);
         try {
-            const res = await fetch(`http://localhost:4000/api/datasets/${id}`, {
+            const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/datasets/${id}`, {
                 method: "DELETE",
             });
             const data = await res.json();

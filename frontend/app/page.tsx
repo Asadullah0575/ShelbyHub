@@ -99,7 +99,7 @@ export default function LandingPage() {
 
   useEffect(() => {
     setMounted(true);
-    fetch("http://localhost:4000/api/datasets")
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/datasets`)
       .then((res) => res.json())
       .then((data) => setDatasets(data))
       .catch(() => setDatasets([]));
